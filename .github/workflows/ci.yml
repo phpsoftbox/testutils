@@ -1,0 +1,13 @@
+name: CI
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    uses: phpsoftbox/workspace/.github/workflows/php-package.yml@f9c03a4f12fc7da5c913539104e0107533fe153d
+    with:
+      services: '["mariadb", "mysql", "postgres"]'
